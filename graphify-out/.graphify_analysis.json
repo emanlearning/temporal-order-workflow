@@ -1,0 +1,113 @@
+{
+  "communities": {
+    "0": [
+      "activities_process_payment",
+      "activities_py_defn",
+      "activities_reserve_inventory",
+      "activities_send_order_confirmation",
+      "main_main",
+      "run",
+      "workflow_orderworkflow_run"
+    ],
+    "1": [
+      "activities",
+      "datetime",
+      "temporalio",
+      "temporalio_common",
+      "workflow"
+    ],
+    "2": [
+      "asyncio",
+      "main",
+      "temporalio_client",
+      "temporalio_worker"
+    ],
+    "3": [
+      "workflow_orderworkflow",
+      "workflow_py_defn"
+    ]
+  },
+  "cohesion": {
+    "0": 0.47619047619047616,
+    "1": 0.5,
+    "2": 0.5,
+    "3": 1.0
+  },
+  "gods": [
+    {
+      "id": "activities_reserve_inventory",
+      "label": "reserve_inventory()",
+      "degree": 6
+    },
+    {
+      "id": "activities_process_payment",
+      "label": "process_payment()",
+      "degree": 6
+    },
+    {
+      "id": "activities_send_order_confirmation",
+      "label": "send_order_confirmation()",
+      "degree": 6
+    },
+    {
+      "id": "main_main",
+      "label": "main()",
+      "degree": 5
+    },
+    {
+      "id": "workflow_orderworkflow",
+      "label": "OrderWorkflow",
+      "degree": 5
+    }
+  ],
+  "surprises": [
+    {
+      "source": "main()",
+      "target": "OrderWorkflow",
+      "source_files": [
+        "main.py",
+        "workflow.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    },
+    {
+      "source": "main()",
+      "target": "reserve_inventory()",
+      "source_files": [
+        "main.py",
+        "activities.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "indirect_call",
+      "why": "inferred connection - not explicitly stated in source"
+    },
+    {
+      "source": "main()",
+      "target": "process_payment()",
+      "source_files": [
+        "main.py",
+        "activities.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "indirect_call",
+      "why": "inferred connection - not explicitly stated in source"
+    },
+    {
+      "source": "main()",
+      "target": "send_order_confirmation()",
+      "source_files": [
+        "main.py",
+        "activities.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "indirect_call",
+      "why": "inferred connection - not explicitly stated in source"
+    }
+  ],
+  "tokens": {
+    "input": 0,
+    "output": 0
+  }
+}
