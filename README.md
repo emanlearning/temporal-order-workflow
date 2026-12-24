@@ -1,4 +1,4 @@
-# E-commerce Order Workflow 🛒
+# E-commerce Order Workflow 
  
 A small project I made to learn how [Temporal](https://temporal.io/) works with Python.
  
